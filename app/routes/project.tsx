@@ -37,6 +37,7 @@ export default function Project({loaderData}: Route.ComponentProps) {
                 plainText: "",
                 title: "Untitled post",
                 project: project.id,
+                createdAt: new Date().toISOString(),
             });
 
             setIsLoading(false);
