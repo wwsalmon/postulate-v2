@@ -45,6 +45,7 @@ export default function PostEdit({loaderData}: Route.ComponentProps) {
                     title: savedTitle,
                     slateBody: savedSlateBody,
                     plaintext: getPlainTextFromSlateValue(savedSlateBody),
+                    updatedAt: new Date().toISOString(),
                 });
 
                 setPublishedPost(thisPost);
@@ -60,6 +61,7 @@ export default function PostEdit({loaderData}: Route.ComponentProps) {
                     slug: slug,
                     project: project.id,
                     createdAt: new Date().toISOString(),
+                    updatedAt: new Date().toISOString(),
                 });
 
                 setPublishedPost(thisPost);
