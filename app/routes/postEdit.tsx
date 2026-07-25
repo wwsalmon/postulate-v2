@@ -59,6 +59,7 @@ export default function PostEdit({loaderData}: Route.ComponentProps) {
                     plaintext: getPlainTextFromSlateValue(savedSlateBody),
                     slug: slug,
                     project: project.id,
+                    createdAt: new Date().toISOString(),
                 });
 
                 setPublishedPost(thisPost);
