@@ -34,8 +34,8 @@ export default function Projects({loaderData}: Route.ComponentProps) {
                     )}
                 </div>
                 {projects.length ? (
-                    <div className="grid sm:grid-cols-3 md:grid-cols-4 mt-4 gap-3">
-                        {projects.map(project => (
+                    <div className="grid sm:grid-cols-3 md:grid-cols-4 mt-8 gap-3">
+                        {projects.sort((a, b) => +new Date(b.created) - +new Date(a.created)).map(project => (
                             <Link to={`/@${user.username}/${project.slug}`} key={project.id} className="block border rounded border-neutral-300 p-4 hover:bg-neutral-50 bg-white transition">
                                 <h3 className="font-bold text-neutral-700">{project.name}</h3>
                                 <div className="text-sm text-neutral-500"><span>{project.description}</span></div>

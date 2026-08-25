@@ -46,7 +46,7 @@ export default function User({loaderData}: Route.ComponentProps) {
                 </div>
                 {projects.items.length ? (
                     <div className="grid sm:grid-cols-3 md:grid-cols-4 mt-4 gap-3">
-                        {projects.items.map(project => (
+                        {projects.items.sort((a, b) => +new Date(b.created) - +new Date(a.created)).map(project => (
                             <Link to={`/@${user.username}/${project.slug}`} key={project.id} className="border rounded border-neutral-300 p-4 hover:bg-neutral-50 bg-white transition">
                                 <h3 className="font-bold text-neutral-700">{project.name}</h3>
                                 <div className="text-sm text-neutral-500"><span>{project.description}</span></div>
