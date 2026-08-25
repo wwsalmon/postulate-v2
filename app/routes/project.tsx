@@ -6,6 +6,7 @@ import Button from "../../components/Button";
 import type { Route } from "../routes/+types/project";
 import ProjectNavbar from "../../components/ProjectNavbar";
 import { findImages } from "../../slate/withImages";
+import { ProfilePic } from "./user";
 
 export function meta({ loaderData }: Route.MetaArgs) {
     const {user, project} = loaderData;
@@ -98,10 +99,20 @@ export default function Project({loaderData}: Route.ComponentProps) {
 
     return (
         <>
-            <ProjectNavbar user={user} project={project}/>
-            <div className="max-w-xl mx-auto px-4 w-full mt-12">
-                <h1 className="font-extrabold text-3xl text-neutral-700 text-center mb-2">{project.name}</h1>
-                <div className="text-xl text-neutral-500 text-center mb-16"><span>{project.description}</span></div>
+            {/* <ProjectNavbar user={user} project={project}/> */}
+            <div className="max-w-xl mx-auto px-4 w-full mt-8">
+                <div className="flex items-center mb-6 gap-x-3">
+                    <Link className="font-medium py-1 px-2 -mx-2 rounded-md transition truncate hover:text-neutral-700 hover:bg-neutral-100 text-neutral-500  relative text-left inline-block" to={`/@${user.username}`}>
+                        <div className="flex items-center gap-x-2">
+                            <ProfilePic user={user} className="w-4.5 h-4.5 rounded-full object-cover"/>
+                            <span>{user.name}</span>
+                        </div>
+                    </Link>
+                    <span className="text-neutral-300 text-xl">/</span>
+                </div>
+                <h1 className="font-extrabold text-3xl text-neutral-700 mb-2">{project.name}</h1>
+                <div className="text-xl text-neutral-500 mb-12"><span>{project.description}</span></div>
+                <hr className="my-8 border-neutral-300" />
                 <div className="flex items-center mb-8">
                     <h3 className="font-medium text-neutral-500 mr-auto">Posts ({posts.length})</h3>
                     {isOwner && (
