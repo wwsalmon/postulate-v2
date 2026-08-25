@@ -56,21 +56,22 @@ export default function Project({loaderData}: Route.ComponentProps) {
 
         return (
             <Link to={post ? `/@${user.username}/${project.slug}/${post.slug}` : `/edit/${draftPost.id}`} key={draftPost.id} className="block my-8">
-                <h3 className="text-neutral-700 font-semibold">{draftPost.title}</h3>
+                <h3 className="text-xl  text-neutral-700 font-medium mb-2">{draftPost.title}</h3>
+                <div className="line-clamp-2 text-sm text-neutral-400 mt-2 mb-3"><span>{draftPost.plaintext}</span></div>
                 <div className="flex items-center gap-x-3">
                     {!post && (
                         <div className="px-1 py-0.75 rounded border border-amber-400 bg-amber-200 text-black/80 font-bold text-xs">
                             <span>Draft</span>
                         </div>
                     )}
-                    <div className="text-neutral-500 text-sm"><span>{new Date(draftPost.createdAt).toLocaleDateString("en-US", {year: "numeric", month: "short", day: "numeric"})}</span></div>
-                    {post && !isDraftUpdated ? (
+                    <div className="text-neutral-400 text-xs"><span>{new Date(draftPost.createdAt).toLocaleDateString("en-US", {year: "numeric", month: "short", day: "numeric"})}</span></div>
+                    {post && (!isDraftUpdated ? (
                         <div className="px-1 py-0.75 rounded border border-green-400 bg-green-200 text-black/80 font-bold text-xs">
                             <span>Unpublished changes</span>
                         </div>
                     ) : (
-                        <div className="text-neutral-500 text-sm"><span>Published</span></div>
-                    )}
+                        <div className="text-neutral-400 text-xs"><span>Published</span></div>
+                    ))}
                 </div>
             </Link>
         )
@@ -119,11 +120,10 @@ export default function Project({loaderData}: Route.ComponentProps) {
                         <Button small={true} isLoading={isLoading} onClick={onNewPost}>+ New post</Button>
                     )}
                 </div>
-                {(isOwner && draftPosts) ? draftPosts.length ? draftPosts.sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).map(draftPost => (
+                {!!(isOwner && draftPosts && draftPosts.filter(d => !d.post).length) && draftPosts.filter(d => !d.post).sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).map(draftPost => (
                     <DraftPost draftPost={draftPost} key={draftPost.id}/>
-                )) : (
-                    <span className="text-neutral-500">No posts or drafts</span>
-                ) : posts.length ? posts.sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).map(post => (
+                ))}
+                {posts.length ? posts.sort((a, b) => +new Date(b.createdAt) - +new Date(a.createdAt)).map(post => (
                     <PostItem key={post.id} post={post}/>
                 )) : (
                     <span className="text-neutral-500">No posts</span>
